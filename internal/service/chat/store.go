@@ -1,11 +1,6 @@
 package chat
 
-import (
-	"context"
-
-	desc "github.com/pavel-pj/go-chat/pkg/chat_v1"
-)
-
+/*
 func (s ChatService) Store(ctx context.Context, users *desc.ChatInfo) (int64, error) {
 
 	result, err := s.Repository.Store(ctx, users)
@@ -14,3 +9,4 @@ func (s ChatService) Store(ctx context.Context, users *desc.ChatInfo) (int64, er
 	}
 	return result, err
 }
+*/

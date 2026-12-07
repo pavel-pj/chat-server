@@ -67,3 +67,6 @@ lib:
 
 server-up:
 	go run cmd/grpc_server/main.go
+
+client1:
+	go run cmd/chat_client/main.go		

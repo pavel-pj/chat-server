@@ -14,6 +14,7 @@ const traceIDKey = "x-trace-id"
 
 func ServerTraicingInterceptor(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (resp any, err error) {
 	span, ctx := opentracing.StartSpanFromContext(ctx, info.FullMethod)
+
 	defer span.Finish()
 
 	spanContext, ok := span.Context().(jaeger.SpanContext)

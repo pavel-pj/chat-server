@@ -1,17 +1,6 @@
 package chat
 
-import (
-	"context"
-	"fmt"
-
-	"github.com/pavel-pj/go-chat/internal/model"
-	"github.com/pavel-pj/go-chat/internal/repository/chat/converter"
-	repoModel "github.com/pavel-pj/go-chat/internal/repository/chat/model"
-	"github.com/pavel-pj/platform_lib/pkg/client/db"
-
-	sq "github.com/Masterminds/squirrel"
-)
-
+/*
 func (r *ChatRepository) Get(ctx context.Context, id int64) (model.Chat, error) {
 
 	sqlStr, args, err := psql.Select().
@@ -41,3 +30,4 @@ func (r *ChatRepository) Get(ctx context.Context, id int64) (model.Chat, error) 
 
 	return converter.FromChatRepoToService(chat), nil
 }
+*/

@@ -9,12 +9,6 @@ import (
 
 	env "github.com/pavel-pj/go-chat/internal/config/env"
 
-	repository "github.com/pavel-pj/go-chat/internal/repository"
-	chatRepo "github.com/pavel-pj/go-chat/internal/repository/chat"
-
-	"github.com/pavel-pj/go-chat/internal/service"
-	chatService "github.com/pavel-pj/go-chat/internal/service/chat"
-
 	db "github.com/pavel-pj/platform_lib/pkg/client/db"
 	"github.com/pavel-pj/platform_lib/pkg/client/db/pg"
 
@@ -35,9 +29,9 @@ type serviceProvider struct {
 	pgClient db.Client
 	//txManager db.TxManager
 
-	chatImpl       *grpcChatApi.ChatImplementation
-	chatService    service.ChatService
-	chatRepository repository.ChatRepository
+	chatImpl *grpcChatApi.Implementation
+	//chatService    service.ChatService
+	//chatRepository repository.ChatRepository
 }
 
 func NewServiceProvider() *serviceProvider {
@@ -137,25 +131,26 @@ func (s *serviceProvider) GetDBClient(ctx context.Context) db.Client {
 	return s.pgClient
 }
 
-func (s *serviceProvider) GetChatRepository(ctx context.Context) repository.ChatRepository {
-	if s.chatRepository == nil {
-		s.chatRepository = chatRepo.NewChatRepository(s.GetDBClient(ctx))
+/*
+	func (s *serviceProvider) GetChatRepository(ctx context.Context) repository.ChatRepository {
+		if s.chatRepository == nil {
+			s.chatRepository = chatRepo.NewChatRepository(s.GetDBClient(ctx))
 
-	}
-	return s.chatRepository
-}
-
-func (s *serviceProvider) GetChatService(ctx context.Context) service.ChatService {
-	if s.chatService == nil {
-		s.chatService = chatService.NewChatService(s.GetChatRepository(ctx))
+		}
+		return s.chatRepository
 	}
 
-	return s.chatService
-}
+	func (s *serviceProvider) GetChatService(ctx context.Context) service.ChatService {
+		if s.chatService == nil {
+			s.chatService = chatService.NewChatService(s.GetChatRepository(ctx))
+		}
 
-func (s *serviceProvider) GetChatImplimentation(ctx context.Context) *grpcChatApi.ChatImplementation {
+		return s.chatService
+	}
+*/
+func (s *serviceProvider) GetChatImplimentation(ctx context.Context) *grpcChatApi.Implementation {
 	if s.chatImpl == nil {
-		s.chatImpl = grpcChatApi.NewChatImplimentation(s.GetChatService(ctx))
+		s.chatImpl = grpcChatApi.NewChatImplimentation()
 	}
 
 	return s.chatImpl

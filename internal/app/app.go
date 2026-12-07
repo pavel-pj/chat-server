@@ -6,6 +6,7 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"time"
 
 	"github.com/pavel-pj/go-chat/internal/authclient"
 	"github.com/pavel-pj/go-chat/internal/config/env"
@@ -16,7 +17,6 @@ import (
 	desc "github.com/pavel-pj/go-chat/pkg/chat_v1"
 	"github.com/pavel-pj/platform_lib/pkg/closer"
 	"google.golang.org/grpc"
-	"google.golang.org/grpc/credentials"
 	"google.golang.org/grpc/reflection"
 )
 
@@ -132,11 +132,15 @@ func (a *App) initGRPCServer(ctx context.Context) error {
 	//tracing.Init(logger.Logger(), serviceName)
 
 	a.grpcServer = grpc.NewServer(
-		grpc.Creds(credentials.NewTLS(a.vault.TLS.ServerTLS)),
+		//grpc.Creds(credentials.NewTLS(a.vault.TLS.ServerTLS)),
 		//grpc.WithTransportCredentials(insecure.NewCredentials()),
 		grpc.ChainUnaryInterceptor(
+			interceptor.RequestTimeOut(2*time.Second),
 			interceptor.ServerTraicingInterceptor,
-			interceptor.Auth(a.authClient),
+
+			//otgrpc.OpenTracingServerInterceptor(opentracing.GlobalTracer()),
+
+			//interceptor.Auth(a.authClient),
 
 			interceptor.RecoveryInterceptor,
 			interceptor.LoggerInterceptor,

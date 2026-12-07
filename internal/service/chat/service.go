@@ -1,13 +1,10 @@
 package chat
 
-import (
-	//"context"
+//"context"
 
-	"github.com/pavel-pj/go-chat/internal/repository"
-	"github.com/pavel-pj/go-chat/internal/service"
-	//desc "github.com/pavel-pj/go-chat/pkg/chat_v1"
-)
+//desc "github.com/pavel-pj/go-chat/pkg/chat_v1"
 
+/*
 type ChatService struct {
 	Repository repository.ChatRepository
 }

@@ -1,17 +1,29 @@
 package chat
 
 import (
-	"github.com/pavel-pj/go-chat/internal/service"
+	"sync"
+
 	desc "github.com/pavel-pj/go-chat/pkg/chat_v1"
 )
 
-type ChatImplementation struct {
-	desc.UnimplementedChatV1Server
-	serv service.ChatService
+type Chat struct {
+	streams map[string]desc.ChatV1_ConnectChatServer
+	m       sync.RWMutex
 }
 
-func NewChatImplimentation(chatService service.ChatService) *ChatImplementation {
-	return &ChatImplementation{
-		serv: chatService,
+type Implementation struct {
+	desc.UnimplementedChatV1Server
+
+	chats  map[string]*Chat
+	mxChat sync.RWMutex
+
+	channels  map[string]chan *desc.Message
+	mxChannel sync.RWMutex
+}
+
+func NewChatImplimentation() *Implementation {
+	return &Implementation{
+		chats:    make(map[string]*Chat),
+		channels: make(map[string]chan *desc.Message),
 	}
 }

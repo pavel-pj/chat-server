@@ -1,11 +1,6 @@
 package chat
 
-import (
-	"context"
-
-	"github.com/pavel-pj/go-chat/internal/model"
-)
-
+/*
 func (s ChatService) Get(ctx context.Context, id int64) (model.Chat, error) {
 
 	data, err := s.Repository.Get(ctx, id)
@@ -15,3 +10,4 @@ func (s ChatService) Get(ctx context.Context, id int64) (model.Chat, error) {
 
 	return data, nil
 }
+*/

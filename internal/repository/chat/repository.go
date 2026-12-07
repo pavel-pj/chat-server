@@ -1,12 +1,6 @@
 package chat
 
-import (
-	repo "github.com/pavel-pj/go-chat/internal/repository"
-	db "github.com/pavel-pj/platform_lib/pkg/client/db"
-
-	sq "github.com/Masterminds/squirrel"
-)
-
+/*
 const (
 	tableName = "chats"
 
