@@ -16,7 +16,7 @@ func (i *Implementation) ConnectChat(req *desc.ConnectChatRequest, stream desc.C
 		return errors.New("chat not found")
 	}
 
-	i.mxChat.RLock()
+	i.mxChat.Lock()
 	if _, chatOK := i.chats[req.GetChatId()]; !chatOK {
 		i.chats[req.GetChatId()] = &Chat{
 			streams: make(map[string]desc.ChatV1_ConnectChatServer),
